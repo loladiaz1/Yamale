@@ -641,3 +641,20 @@ To release a new version:
 1. Run `make release`.
 
 Github Actions will take care of the rest.
+
+### How to install dependencies and run tests
+
+Environment Setup and Running Tests
+To prepare the development environment and run the complete test suite, please follow these steps. This setup ensures all dependencies are correctly configured and tests run successfully using the project's standard commands.
+
+Install necessary dependencies: The project requires pytest, pytest-cov, and a specific version of ruamel.yaml to execute the tests and generate coverage reports.
+
+Bash
+
+pip install pytest pytest-cov "ruamel.yaml<1"
+
+Run the unit tests: Execute the tests using the command below. This command runs pytest, reports code coverage for the yamale package, and displays missing coverage areas (term-missing).
+
+Bash
+
+pytest --cov yamale --cov-report term-missing yamale
